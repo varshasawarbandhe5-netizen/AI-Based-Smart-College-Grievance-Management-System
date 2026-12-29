@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - College Grievance System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .login-box {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 11px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 5px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h2>College Grievance System</h2>
+
+        <form id="loginForm">
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <div id="message"></div>
+
+    </div>
+
+
+    <script>
+
+        document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+
+            message.innerText = "Logging in...";
+            message.style.color = "black";
+
+            try {
+
+                const response = await fetch("http://localhost:5000/api/auth/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    message.innerText = data.message || "Login failed";
+                    message.style.color = "red";
+                    return;
+
+                }
+
+
+                // Save logged-in user information
+                localStorage.setItem("loggedInUser", JSON.stringify(data.user));
+
+
+                message.innerText = "Login successful!";
+                message.style.color = "green";
+
+
+                // Redirect according to role
+                setTimeout(function() {
+
+                    if (data.user.role === "student") {
+
+                        window.location.href = "/index.html";
+
+                    } else if (data.user.role === "hod") {
+
+                        window.location.href = "/admin.html";
+
+                    } else if (data.user.role === "principal") {
+
+                        window.location.href = "/admin.html";
+
+                    } else {
+
+                        message.innerText = "Unknown user role.";
+                        message.style.color = "red";
+
+                    }
+
+                }, 500);
+
+
+            } catch (error) {
+
+                console.error("Login error:", error);
+
+                message.innerText = "Server connection failed.";
+                message.style.color = "red";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

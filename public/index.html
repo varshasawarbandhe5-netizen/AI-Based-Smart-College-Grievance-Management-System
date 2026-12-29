@@ -1,0 +1,1859 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Grievance Management System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 0;
+        }
+
+        .top-bar {
+            max-width: 1100px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .user-info {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .notification-btn {
+            padding: 10px 16px;
+            background: #ffc107;
+            color: #222;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .notification-btn:hover {
+            background: #e0a800;
+        }
+
+        .logout-btn {
+            padding: 10px 16px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #b02a37;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .checkbox-row input {
+            width: auto;
+            margin: 0;
+        }
+
+        .submit-btn,
+        .refresh-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-size: 15px;
+        }
+
+        .submit-btn {
+            background: #28a745;
+        }
+
+        .submit-btn:hover {
+            background: #218838;
+        }
+
+        .refresh-btn {
+            background: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .refresh-btn:hover {
+            background: #0056b3;
+        }
+
+        .notification-refresh-btn {
+            padding: 9px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .notification-refresh-btn:hover {
+            background: #0056b3;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .notification-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #f8f9fa;
+            transition: 0.2s;
+        }
+
+        .notification-item.unread {
+            border-left: 5px solid #007bff;
+            background: #eef6ff;
+        }
+
+        .notification-item.unread:hover {
+            background: #e2f0ff;
+        }
+
+        .notification-item.read {
+            opacity: 0.8;
+        }
+
+        .notification-message {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .notification-details {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .click-text {
+            color: #007bff;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .details-btn {
+            padding: 7px 12px;
+            background: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .details-btn:hover {
+            background: #117a8b;
+        }
+
+        /* ==================================================
+           DETAILS MODAL
+           ================================================== */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 30px 15px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 12px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .close-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 12px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .close-btn:hover {
+            background: #b02a37;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+            min-width: 150px;
+        }
+
+        .detail-value {
+            color: #222;
+            word-wrap: break-word;
+            text-align: right;
+            flex: 1;
+        }
+
+        .detail-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-progress {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .status-resolved {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .priority-low {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .priority-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .priority-high {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .admin-response {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 12px;
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .top-bar {
+                padding: 0 15px;
+            }
+
+            .top-buttons {
+                width: 100%;
+            }
+
+            .notification-btn,
+            .logout-btn {
+                flex: 1;
+            }
+
+            .modal-content {
+                margin: 10px auto;
+                padding: 18px;
+            }
+
+            .detail-row {
+                display: block;
+            }
+
+            .detail-label {
+                margin-bottom: 5px;
+            }
+
+            .detail-value {
+                text-align: left;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>
+        AI-Based Smart College Grievance Management System
+    </h1>
+
+    <p>
+        Student Grievance Portal
+    </p>
+
+</header>
+
+<!-- USER INFORMATION -->
+
+<div class="top-bar">
+
+    <div class="user-info">
+
+        <strong>Logged-in Student:</strong>
+
+        <span id="studentName">
+            Loading...
+        </span>
+
+    </div>
+
+    <div class="top-buttons">
+
+        <button
+            class="notification-btn"
+            onclick="loadNotifications()"
+        >
+            🔔 Notifications
+        </button>
+
+        <button
+            class="logout-btn"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <!-- NOTIFICATIONS -->
+
+    <div class="card">
+
+        <h2>
+            Notifications
+        </h2>
+
+        <button
+            class="notification-refresh-btn"
+            onclick="loadNotifications()"
+        >
+            Refresh Notifications
+        </button>
+
+        <div id="notificationList">
+
+            <div class="empty-message">
+                Loading notifications...
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SUBMIT GRIEVANCE -->
+
+    <div class="card">
+
+        <h2>
+            Submit Grievance
+        </h2>
+
+        <form id="grievanceForm">
+
+            <label for="title">
+                Grievance Title
+            </label>
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Enter grievance title"
+                required
+            >
+
+            <label for="description">
+                Description
+            </label>
+
+            <textarea
+                id="description"
+                placeholder="Describe your grievance"
+                required
+            ></textarea>
+
+            <label for="location">
+                Location
+            </label>
+
+            <input
+                type="text"
+                id="location"
+                placeholder="Example: CM Department, Canteen, Lab"
+                required
+            >
+
+            <label for="priority">
+                Priority
+            </label>
+
+            <select id="priority">
+
+                <option value="Low">
+                    Low
+                </option>
+
+                <option
+                    value="Medium"
+                    selected
+                >
+                    Medium
+                </option>
+
+                <option value="High">
+                    High
+                </option>
+
+            </select>
+
+            <div class="checkbox-row">
+
+                <input
+                    type="checkbox"
+                    id="isAnonymous"
+                >
+
+                <label for="isAnonymous">
+                    Submit as Anonymous
+                </label>
+
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Submit Grievance
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </div>
+
+    <!-- MY GRIEVANCES -->
+
+    <div class="card">
+
+        <h2>
+            My Grievances
+        </h2>
+
+        <button
+            class="refresh-btn"
+            onclick="loadMyGrievances()"
+        >
+            Refresh My Grievances
+        </button>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Location</th>
+                        <th>Category</th>
+                        <th>Department</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="grievanceTableBody">
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="empty-message"
+                        >
+                            Loading grievances...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- GRIEVANCE DETAILS MODAL -->
+
+<div
+    id="detailsModal"
+    class="modal"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>
+                Grievance Details
+            </h2>
+
+            <button
+                class="close-btn"
+                onclick="closeDetailsModal()"
+            >
+                X
+            </button>
+
+        </div>
+
+        <div id="detailsContent">
+
+            <div class="empty-message">
+                Loading details...
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ==================================================
+   GET LOGGED-IN USER
+   ================================================== */
+
+const loggedInUserJSON =
+    localStorage.getItem("loggedInUser");
+
+if (!loggedInUserJSON) {
+
+    window.location.href =
+        "/login.html";
+
+}
+
+const loggedInUser =
+    JSON.parse(loggedInUserJSON);
+
+const userId =
+    loggedInUser.id;
+
+document.getElementById(
+    "studentName"
+).textContent =
+    loggedInUser.name +
+    " (" +
+    loggedInUser.department +
+    ")";
+
+
+/* ==================================================
+   SUBMIT GRIEVANCE
+   ================================================== */
+
+document
+    .getElementById("grievanceForm")
+    .addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+            const title =
+                document
+                    .getElementById("title")
+                    .value
+                    .trim();
+
+            const description =
+                document
+                    .getElementById("description")
+                    .value
+                    .trim();
+
+            const location =
+                document
+                    .getElementById("location")
+                    .value
+                    .trim();
+
+            const priority =
+                document
+                    .getElementById("priority")
+                    .value;
+
+            const isAnonymous =
+                document
+                    .getElementById("isAnonymous")
+                    .checked;
+
+            const message =
+                document.getElementById(
+                    "message"
+                );
+
+            if (
+                !title ||
+                !description ||
+                !location
+            ) {
+
+                message.style.color =
+                    "red";
+
+                message.textContent =
+                    "Please fill all required fields.";
+
+                return;
+
+            }
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/grievances/submit",
+                        {
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json",
+
+                                "x-user-id":
+                                    String(userId)
+
+                            },
+
+                            body:
+                                JSON.stringify({
+
+                                    title:
+                                        title,
+
+                                    description:
+                                        description,
+
+                                    location:
+                                        location,
+
+                                    priority:
+                                        priority,
+
+                                    is_anonymous:
+                                        isAnonymous
+                                            ? 1
+                                            : 0
+
+                                })
+
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                if (!response.ok) {
+
+                    message.style.color =
+                        "red";
+
+                    message.textContent =
+                        data.message ||
+                        "Failed to submit grievance.";
+
+                    return;
+
+                }
+
+                message.style.color =
+                    "green";
+
+                message.textContent =
+                    "Grievance submitted successfully!";
+
+                document
+                    .getElementById(
+                        "grievanceForm"
+                    )
+                    .reset();
+
+                loadMyGrievances();
+
+            } catch (error) {
+
+                console.error(
+                    "Submit error:",
+                    error
+                );
+
+                message.style.color =
+                    "red";
+
+                message.textContent =
+                    "Server error. Please try again.";
+
+            }
+
+        }
+    );
+
+
+/* ==================================================
+   LOAD MY GRIEVANCES
+   ================================================== */
+
+
+async function loadMyGrievances() {
+
+    const tableBody =
+        document.getElementById(
+            "grievanceTableBody"
+        );
+
+    tableBody.innerHTML = `
+        <tr>
+            <td
+                colspan="8"
+                class="empty-message"
+            >
+                Loading grievances...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/grievances/user/${userId}`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "x-user-id":
+                            String(userId)
+                    }
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if (!response.ok) {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td
+                        colspan="8"
+                        class="empty-message"
+                    >
+                        ${escapeHtml(
+                            data.message ||
+                            "Failed to load grievances."
+                        )}
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        const grievances =
+            data.grievances || [];
+
+        if (grievances.length === 0) {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td
+                        colspan="8"
+                        class="empty-message"
+                    >
+                        No grievances submitted yet.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        tableBody.innerHTML = "";
+
+        grievances.forEach(
+            function (grievance) {
+
+                const row =
+                    document.createElement("tr");
+
+                row.innerHTML = `
+
+                    <td>
+                        ${grievance.id}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            grievance.title
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            grievance.location
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            grievance.category
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            grievance.department
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            grievance.priority
+                        )}
+                    </td>
+
+                    <td class="status">
+                        ${escapeHtml(
+                            grievance.status
+                        )}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="details-btn"
+                            onclick="viewGrievanceDetails(${Number(grievance.id)})"
+                        >
+                            View Details
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            style="background: #28a745; margin-left: 5px;"
+                            onclick="viewGrievanceTimeline(${Number(grievance.id)})"
+                        >
+                            View Timeline
+                        </button>
+
+                    </td>
+
+                `;
+
+                tableBody.appendChild(row);
+
+            }
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Fetch grievances error:",
+            error
+        );
+
+        tableBody.innerHTML = `
+            <tr>
+                <td
+                    colspan="8"
+                    class="empty-message"
+                >
+                    Server error. Please try again.
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+/* ==================================================
+   VIEW GRIEVANCE TIMELINE
+   ================================================== */
+
+async function viewGrievanceTimeline(grievanceId) {
+    const modal = document.getElementById("detailsModal");
+    const content = document.getElementById("detailsContent");
+
+    modal.style.display = "block";
+    content.innerHTML = "<p>Loading grievance timeline...</p>";
+
+    try {
+        const response = await fetch(
+            `http://localhost:5000/api/grievances/timeline/${grievanceId}`,
+            {
+                method: "GET",
+                headers: {
+                    "x-user-id": String(userId)
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            content.innerHTML = `
+                <p class="empty-message">
+                    ${escapeHtml(data.message || "Failed to load timeline.")}
+                </p>
+            `;
+            return;
+        }
+
+        const timeline = data.timeline || [];
+
+        if (timeline.length === 0) {
+            content.innerHTML = `
+                <p class="empty-message">
+                    No timeline history available.
+                </p>
+            `;
+            return;
+        }
+
+        content.innerHTML = `
+            <h3>Grievance Status History</h3>
+
+            ${timeline.map(item => `
+                <div class="detail-row">
+                    <div class="detail-label">
+                        ${item.old_status
+                            ? escapeHtml(item.old_status) + " → "
+                            : "Grievance Submitted → "}
+                        ${escapeHtml(item.new_status)}
+                    </div>
+
+                    <div class="detail-value">
+                        Date: ${escapeHtml(
+                            new Date(item.changed_at).toLocaleString("en-IN", {
+                                day: "2-digit",
+                                month: "2-digit",
+                                year: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                second: "2-digit",
+                                hour12: true
+                            })
+                        )}
+                    </div>
+
+                    <div class="detail-value">
+    ${item.old_status ? "Updated by: " : "Submitted by: "}
+    ${escapeHtml(item.changed_by_name || "Unknown")}
+    (${escapeHtml(item.changed_by_role || "Unknown")})
+</div>
+                </div>
+            `).join("")}
+        `;
+    } catch (error) {
+        console.error("Timeline Error:", error);
+
+        content.innerHTML = `
+            <p class="empty-message">
+                Server error. Please try again.
+            </p>
+        `;
+    }
+}
+
+
+/* ==================================================
+   VIEW GRIEVANCE DETAILS
+   ================================================== */
+
+async function viewGrievanceDetails(
+    grievanceId
+) {
+
+    const modal =
+        document.getElementById(
+            "detailsModal"
+        );
+
+    const detailsContent =
+        document.getElementById(
+            "detailsContent"
+        );
+
+    modal.style.display =
+        "block";
+
+    detailsContent.innerHTML = `
+        <div class="empty-message">
+            Loading grievance details...
+        </div>
+    `;
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/grievances/details/${grievanceId}`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "x-user-id":
+                            String(userId)
+                    }
+
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if (!response.ok) {
+
+            detailsContent.innerHTML = `
+                <div class="empty-message">
+                    ${escapeHtml(
+                        data.message ||
+                        "Failed to load grievance details."
+                    )}
+                </div>
+            `;
+
+            return;
+
+        }
+
+        const grievance =
+            data.grievance;
+
+
+        /* STATUS BADGE */
+
+        let statusClass =
+            "status-pending";
+
+        if (
+            grievance.status ===
+            "In Progress"
+        ) {
+
+            statusClass =
+                "status-progress";
+
+        } else if (
+            grievance.status ===
+            "Resolved"
+        ) {
+
+            statusClass =
+                "status-resolved";
+
+        } else if (
+            grievance.status ===
+            "Rejected"
+        ) {
+
+            statusClass =
+                "status-rejected";
+
+        }
+
+
+        /* PRIORITY BADGE */
+
+        let priorityClass =
+            "priority-medium";
+
+        if (
+            grievance.priority ===
+            "Low"
+        ) {
+
+            priorityClass =
+                "priority-low";
+
+        } else if (
+            grievance.priority ===
+            "High"
+        ) {
+
+            priorityClass =
+                "priority-high";
+
+        }
+
+
+        detailsContent.innerHTML = `
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Grievance ID
+                </div>
+
+                <div class="detail-value">
+                    #${grievance.id}
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Title
+                </div>
+
+                <div class="detail-value">
+                    ${escapeHtml(
+                        grievance.title
+                    )}
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Description
+                </div>
+
+                <div class="detail-value">
+                    ${escapeHtml(
+                        grievance.description
+                    )}
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Location
+                </div>
+
+                <div class="detail-value">
+                    ${escapeHtml(
+                        grievance.location
+                    )}
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Category
+                </div>
+
+                <div class="detail-value">
+                    ${escapeHtml(
+                        grievance.category
+                    )}
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Department
+                </div>
+
+                <div class="detail-value">
+                    ${escapeHtml(
+                        grievance.department
+                    )}
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Priority
+                </div>
+
+                <div class="detail-value">
+
+                    <span
+                        class="detail-badge ${priorityClass}"
+                    >
+                        ${escapeHtml(
+                            grievance.priority
+                        )}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Status
+                </div>
+
+                <div class="detail-value">
+
+                    <span
+                        class="detail-badge ${statusClass}"
+                    >
+                        ${escapeHtml(
+                            grievance.status
+                        )}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Anonymous
+                </div>
+
+                <div class="detail-value">
+
+                    ${
+                        Number(
+                            grievance.is_anonymous
+                        ) === 1
+                            ? "Yes"
+                            : "No"
+                    }
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Admin Response
+                </div>
+
+                <div class="detail-value">
+
+                    <div class="admin-response">
+
+                        ${
+                            grievance.admin_response
+                                ? escapeHtml(
+                                    grievance.admin_response
+                                )
+                                : "No response yet."
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <div class="detail-label">
+                    Created At
+                </div>
+
+                <div class="detail-value">
+                    ${escapeHtml(
+                        grievance.created_at
+                    )}
+                </div>
+
+            </div>
+
+        `;
+
+    } catch (error) {
+
+        console.error(
+            "Grievance details error:",
+            error
+        );
+
+        detailsContent.innerHTML = `
+            <div class="empty-message">
+                Server error. Please try again.
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* ==================================================
+   CLOSE DETAILS MODAL
+   ================================================== */
+
+function closeDetailsModal() {
+
+    document.getElementById(
+        "detailsModal"
+    ).style.display =
+        "none";
+
+}
+
+
+/* ==================================================
+   LOAD NOTIFICATIONS
+   ================================================== */
+
+async function loadNotifications() {
+
+    const notificationList =
+        document.getElementById(
+            "notificationList"
+        );
+
+    notificationList.innerHTML = `
+        <div class="empty-message">
+            Loading notifications...
+        </div>
+    `;
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/grievances/notifications/${userId}`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "x-user-id":
+                            String(userId)
+                    }
+
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if (!response.ok) {
+
+            notificationList.innerHTML = `
+                <div class="empty-message">
+                    ${escapeHtml(
+                        data.message ||
+                        "Failed to load notifications."
+                    )}
+                </div>
+            `;
+
+            return;
+
+        }
+
+        const notifications =
+            data.notifications || [];
+
+        if (
+            notifications.length === 0
+        ) {
+
+            notificationList.innerHTML = `
+                <div class="empty-message">
+                    No notifications available.
+                </div>
+            `;
+
+            updateNotificationCount([]);
+
+            return;
+
+        }
+
+        notificationList.innerHTML =
+            "";
+
+        notifications.forEach(
+            function (notification) {
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+                const isRead =
+                    Number(
+                        notification.is_read
+                    ) === 1;
+
+                item.className =
+                    isRead
+                        ? "notification-item read"
+                        : "notification-item unread";
+
+                if (!isRead) {
+
+                    item.style.cursor =
+                        "pointer";
+
+                }
+
+                item.innerHTML = `
+
+                    <div class="notification-message">
+
+                        🔔
+
+                        ${escapeHtml(
+                            notification.message
+                        )}
+
+                    </div>
+
+                    <div class="notification-details">
+
+                        Grievance ID:
+                        ${notification.grievance_id}
+
+                        <br>
+
+                        ${escapeHtml(
+                            notification.created_at
+                        )}
+
+                        <br>
+
+                        <strong>
+
+                            ${
+                                isRead
+                                    ? "Read"
+                                    : "Unread"
+                            }
+
+                        </strong>
+
+                        ${
+                            !isRead
+                                ? `
+                                    <div class="click-text">
+                                        Click this notification to mark as read
+                                    </div>
+                                  `
+                                : ""
+                        }
+
+                    </div>
+
+                `;
+
+
+                /* CLICK UNREAD NOTIFICATION */
+
+                if (!isRead) {
+
+                    item.addEventListener(
+                        "click",
+                        async function () {
+
+                            try {
+
+                                const readResponse =
+                                    await fetch(
+                                        `/api/grievances/notifications/read/${notification.id}`,
+                                        {
+                                            method: "PUT",
+
+                                            headers: {
+                                                "x-user-id":
+                                                    String(userId)
+                                            }
+
+                                        }
+                                    );
+
+                                const readData =
+                                    await readResponse.json();
+
+                                if (
+                                    !readResponse.ok
+                                ) {
+
+                                    console.error(
+                                        "Mark read error:",
+                                        readData.message
+                                    );
+
+                                    return;
+
+                                }
+
+                                await loadNotifications();
+
+                            } catch (error) {
+
+                                console.error(
+                                    "Mark notification read error:",
+                                    error
+                                );
+
+                            }
+
+                        }
+                    );
+
+                }
+
+                notificationList.appendChild(
+                    item
+                );
+
+            }
+        );
+
+        updateNotificationCount(
+            notifications
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Notification error:",
+            error
+        );
+
+        notificationList.innerHTML = `
+            <div class="empty-message">
+                Server error. Please try again.
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* ==================================================
+   UPDATE NOTIFICATION COUNT
+   ================================================== */
+
+function updateNotificationCount(
+    notifications
+) {
+
+    const unreadCount =
+        notifications.filter(
+            function (notification) {
+
+                return (
+                    Number(
+                        notification.is_read
+                    ) === 0
+                );
+
+            }
+        ).length;
+
+    const notificationButton =
+        document.querySelector(
+            ".notification-btn"
+        );
+
+    if (!notificationButton) {
+        return;
+    }
+
+    if (unreadCount > 0) {
+
+        notificationButton.textContent =
+            `🔔 Notifications ${unreadCount}`;
+
+    } else {
+
+        notificationButton.textContent =
+            "🔔 Notifications";
+
+    }
+
+}
+
+
+/* ==================================================
+   LOGOUT
+   ================================================== */
+
+function logout() {
+
+    localStorage.removeItem(
+        "loggedInUser"
+    );
+
+    window.location.href =
+        "/login.html";
+
+}
+
+
+/* ==================================================
+   HTML ESCAPE FUNCTION
+   ================================================== */
+
+function escapeHtml(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* ==================================================
+   AUTO LOAD
+   ================================================== */
+
+loadMyGrievances();
+
+loadNotifications();
+
+</script>
+
+</body>
+
+</html>
+
